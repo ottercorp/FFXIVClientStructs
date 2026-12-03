@@ -52,7 +52,8 @@ public unsafe partial struct RaptureShellModule {
     [FieldOffset(0x1248)] public uint Flags;
     [FieldOffset(0x124C)] public uint ErrorData; // ??? seems to be a byte + flags
 
-    [MemberFunction("48 89 7C 24 ?? 41 56 48 83 EC ?? 80 B9 ?? ?? ?? ?? ?? 4C 8B F2")]
+    // CN 2026.11.25: upstream switched the prologue register to RDI; the CN build still uses RBX.
+    [MemberFunction("48 89 5C 24 ?? 41 56 48 83 EC ?? 80 B9 ?? ?? ?? ?? ?? 4C 8B F2")]
     public partial void ExecuteMacro(RaptureMacroModule.Macro* macro);
 
     [MemberFunction("E8 ?? ?? ?? ?? EB 42 4C 8B C6")]

@@ -102,7 +102,8 @@ public unsafe partial struct PacketDispatcher {
     [MemberFunction("4C 8D 89 ?? ?? ?? ?? 48 8B D1")]
     public static partial void HandleAchievementsPacket(AchievementsPacket* packet);
 
-    [MemberFunction("E8 ?? ?? ?? ?? B0 01 48 8B 5C 24 ?? 48 8B 74 24 ?? 48 83 C4 ?? 5F C3 48 8B CB E8 ?? ?? ?? ?? B0 01 48 8B 5C 24 ?? 48 8B 74 24 ?? 48 83 C4 ?? 5F C3 48 8B CB E8 ?? ?? ?? ?? 48 8B 5C 24 ?? B0 01")]
+    // CN 2026.11.25: the wrapper is one of several identical thunks, so anchor its SpectatorManager load.
+    [MemberFunction("48 8B D1 48 8D 0D 76 CA F9 01 E9 ?? ?? ?? ??")]
     public static partial void HandleSpectatorListPacket(SpectatorListPacket* packet);
 
     [VirtualFunction(1)]
